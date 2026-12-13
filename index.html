@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red CTS Perú · Estudios de Ciencia, Tecnología y Sociedad en el Perú</title>
+  <meta name="claude:search" content="Directorio de la Red CTS Perú: tarjetas de miembros con foto, afiliación institucional y temas de investigación, con buscador y filtro por tema. Portada nocturna con una red de nodos de colores.">
+  <meta name="description" content="Directorio de la Red CTS Perú: investigadores, estudiantes y profesionales que trabajan en estudios sociales de la ciencia y la tecnología en el Perú.">
+  <meta property="og:title" content="Red CTS Perú">
+  <meta property="og:description" content="Directorio de quienes hacen estudios de ciencia, tecnología y sociedad en el Perú.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="es" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Misma identidad visual que la web de Sidereus Nuncius */
+    :root {
+      --noche: #0f1b33;
+      --noche-2: #1a2a4a;
+      --oro: #d9a441;
+      --oro-suave: #f3e3c0;
+      --coral: #e4572e;
+      --turquesa: #2a9d8f;
+      --violeta: #6c5ce7;
+      --crema: #faf7f0;
+      --texto: #1f2430;
+      --gris: #525969;
+      --borde: #e5dfd2;
+      --radio: 14px;
+      --ancho: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      background-color: var(--crema);
+      background-image: radial-gradient(rgba(15, 27, 51, 0.07) 1px, transparent 1.2px);
+      background-size: 26px 26px;
+      line-height: 1.65;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; }
+    h2 { font-size: clamp(1.85rem, 3.5vw, 2.55rem); margin-bottom: 18px; color: var(--noche); }
+    h2 em { font-style: italic; font-weight: 400; color: var(--coral); }
+    a { color: inherit; }
+    .contenedor { width: min(var(--ancho), 92%); margin: 0 auto; }
+    section { padding: 84px 0; }
+
+    .etiqueta { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 600; color: var(--oro); margin-bottom: 10px; }
+    .etiqueta::before { content: "✦ "; color: var(--coral); }
+    .portada .etiqueta::before { color: var(--oro); }
+    .intro { max-width: 720px; color: var(--gris); margin-bottom: 36px; }
+
+    :is(a, button, input):focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 6px; }
+
+    /* ---------- Navegación ---------- */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(15, 27, 51, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: "Fraunces", serif; font-size: 1.18rem; font-weight: 600; }
+    .logo span { color: var(--oro); }
+    .nav ul { list-style: none; display: flex; gap: 26px; align-items: center; }
+    .nav ul a { color: #d8deea; text-decoration: none; font-size: 0.93rem; font-weight: 500; }
+    .nav ul a:hover { color: var(--oro); }
+    .nav ul a.idioma { border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; letter-spacing: 0.08em; }
+    .nav ul a.idioma:hover { border-color: var(--oro); }
+
+    /* ---------- Portada con red de nodos ---------- */
+    .portada { position: relative; background: radial-gradient(ellipse at 75% 30%, var(--noche-2), var(--noche) 72%); color: #fff; padding: 96px 0 84px; overflow: hidden; }
+    .portada-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .portada h1 { font-size: clamp(2.7rem, 6vw, 4.4rem); letter-spacing: -0.015em; margin-bottom: 18px; }
+    .portada h1 em { display: block; font-style: italic; font-weight: 400; font-size: 0.4em; color: var(--oro-suave); margin-top: 10px; line-height: 1.35; }
+    .portada p { max-width: 600px; color: #d2dae8; font-size: 1.06rem; margin-bottom: 30px; }
+    .botones { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { display: inline-flex; padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
+    .btn-oro { background: var(--oro); color: var(--noche); }
+    .btn-oro:hover { background: #e3b14f; transform: translateY(-2px); }
+    .btn-borde { border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; }
+    .btn-borde:hover { border-color: var(--oro); transform: translateY(-2px); }
+
+    #red-svg { width: 100%; height: auto; overflow: visible; }
+    #red-svg line { stroke: var(--oro); stroke-opacity: 0.3; stroke-width: 1; }
+    #red-svg circle { animation: titilar 4s ease-in-out infinite; }
+    @keyframes titilar { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    .cifras { display: flex; gap: 48px; margin-top: 54px; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 26px; flex-wrap: wrap; }
+    .cifras strong { display: block; font-family: "Fraunces", serif; font-size: 2.1rem; color: var(--oro); line-height: 1.1; }
+    .cifras span { color: #b8c2d6; font-size: 0.9rem; }
+
+    /* ---------- Directorio ---------- */
+    .buscador { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 30px; }
+    .buscador input { flex: 1 1 320px; padding: 14px 20px; border-radius: 999px; border: 1px solid var(--borde); background: #fff; font: inherit; font-size: 0.97rem; }
+    .buscador input:focus { border-color: var(--oro); outline: none; }
+    .contador { color: var(--gris); font-size: 0.92rem; }
+
+    .miembros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .miembro { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 26px; display: flex; flex-direction: column; border-top: 4px solid var(--c, var(--oro)); box-shadow: 0 2px 10px -6px rgba(15, 27, 51, 0.12); transition: transform 0.2s, box-shadow 0.2s; }
+    .miembro:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -18px rgba(15, 27, 51, 0.38); }
+    .miembro-cabecera { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+    .foto { width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0; object-fit: cover; background: var(--oro-suave); border: 2px solid var(--c, var(--oro)); display: grid; place-items: center; font-family: "Fraunces", serif; font-size: 1.35rem; color: var(--noche); }
+    .miembro h3 { font-size: 1.12rem; color: var(--noche); margin-bottom: 3px; }
+    .afiliacion { color: var(--gris); font-size: 0.88rem; line-height: 1.45; }
+    .ciudad { display: block; color: var(--c, var(--oro)); font-weight: 600; font-size: 0.8rem; margin-top: 3px; }
+    .temas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .temas span { background: var(--crema); border: 1px solid var(--borde); border-radius: 999px; padding: 3px 11px; font-size: 0.78rem; color: var(--noche); cursor: pointer; }
+    .temas span:hover { border-color: var(--c, var(--oro)); }
+    .enlaces { margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.86rem; font-weight: 600; }
+    .enlaces a { color: var(--noche); text-decoration: none; }
+    .enlaces a:hover { color: var(--coral); }
+    .vacio { grid-column: 1 / -1; text-align: center; color: var(--gris); padding: 40px 0; }
+
+    /* ---------- Únete ---------- */
+    .unete { background: var(--noche); color: #fff; border-radius: var(--radio); padding: 48px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: center; }
+    .unete h2 { color: #fff; }
+    .unete h2 em { color: var(--oro); }
+    .unete p { color: #c2cce0; }
+
+    footer { background: var(--noche); color: #9aa6bf; padding: 30px 0; font-size: 0.88rem; }
+    footer .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--oro-suave); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .portada-grid, .unete { grid-template-columns: 1fr; }
+      #red-svg { max-width: 420px; margin: 0 auto; }
+      .miembros { grid-template-columns: repeat(2, 1fr); }
+      .nav ul li.opcional { display: none; }
+    }
+    @media (max-width: 600px) {
+      .miembros { grid-template-columns: 1fr; }
+      .unete { padding: 30px; }
+      section { padding: 60px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { #red-svg circle { animation: none; } }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================================
+     CÓMO ACTUALIZAR ESTA PÁGINA
+     - Los miembros NO se editan aquí, sino en el archivo miembros.csv
+       (una fila por persona). Ver instrucciones en ese archivo y abajo,
+       en FUENTE_DATOS.
+     - El enlace del formulario "Únete" se cambia en FORMULARIO_UNETE (abajo).
+     ===================================================================== -->
+
+<header>
+  <nav class="contenedor nav" aria-label="Navegación principal">
+    <a href="#inicio" class="logo"><span aria-hidden="true">✦</span> Red CTS Perú</a>
+    <ul>
+      <li><a href="#miembros">Miembros</a></li>
+      <li><a href="#unete">Únete</a></li>
+      <li class="opcional"><a href="https://sidereus-nuncius-pe.github.io">Sidereus Nuncius</a></li>
+      <li><a href="en.html" class="idioma" lang="en" hreflang="en" aria-label="Read this page in English">EN</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="portada" id="inicio">
+  <div class="contenedor">
+    <div class="portada-grid">
+      <div>
+        <p class="etiqueta">Ciencia · Tecnología · Sociedad</p>
+        <h1>Red CTS Perú <em>Quienes estudiamos la ciencia y la tecnología desde la sociedad</em></h1>
+        <p>Una red que articula a investigadores, estudiantes y profesionales que trabajan en estudios sociales de la ciencia y la tecnología en el Perú. Fue lanzada públicamente en el III Encuentro CTS Perú (2026) y es impulsada por Sidereus Nuncius.</p>
+        <div class="botones">
+          <a href="#miembros" class="btn btn-oro">Conoce a los miembros</a>
+          <a href="#unete" class="btn btn-borde">Únete a la red</a>
+        </div>
+      </div>
+      <!-- La red se dibuja sola: un nodo por cada miembro publicado -->
+      <svg id="red-svg" viewBox="0 0 480 400" role="img" aria-label="Ilustración de una red de nodos conectados"></svg>
+    </div>
+    <div class="cifras">
+      <div><strong id="n-miembros">–</strong><span>miembros</span></div>
+      <div><strong id="n-instituciones">–</strong><span>instituciones</span></div>
+      <div><strong id="n-ciudades">–</strong><span>ciudades</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="miembros">
+  <div class="contenedor">
+    <p class="etiqueta">Directorio</p>
+    <h2>Quiénes <em>formamos la red</em></h2>
+    <p class="intro">Busca por nombre, institución o tema. También puedes hacer clic en un tema para ver a todas las personas que trabajan en él.</p>
+    <div class="buscador">
+      <input type="search" id="buscar" placeholder="Buscar: «salud», «PUCP», «historia de la ciencia»…" aria-label="Buscar miembros">
+      <span class="contador" id="contador"></span>
+    </div>
+    <div class="miembros" id="lista" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="unete" style="padding-top:0">
+  <div class="contenedor">
+    <div class="unete">
+      <div>
+        <p class="etiqueta">Únete</p>
+        <h2>Súmate a la <em>Red CTS Perú</em></h2>
+        <p>Si investigas, estudias o trabajas en temas de ciencia, tecnología y sociedad en el Perú (o sobre el Perú), escríbenos a <strong>sidereusnuncius.pe@gmail.com</strong> y nos pondremos en contacto contigo.</p>
+      </div>
+      <div><a id="boton-unete" class="btn btn-oro" href="mailto:sidereusnuncius.pe@gmail.com?subject=Quiero%20unirme%20a%20la%20Red%20CTS%20Per%C3%BA">Escríbenos →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <span>© <span id="anio"></span> Red CTS Perú · Una iniciativa de <a href="https://sidereus-nuncius-pe.github.io">Sidereus Nuncius</a></span>
+    <span>✉ <a href="mailto:sidereusnuncius.pe@gmail.com">sidereusnuncius.pe@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+  /* ===================================================================
+     CONFIGURACIÓN (lo único que podría necesitar cambiar)
+     =================================================================== */
+
+  // De dónde se leen los miembros. Dos opciones:
+  //  1) 'miembros.csv'  → el archivo que está en este mismo repositorio.
+  //  2) Un Google Sheets publicado como CSV (Archivo → Compartir → Publicar en la web
+  //     → elegir la hoja → formato CSV → copiar el enlace y pegarlo aquí).
+  //     Así el equipo puede actualizar la lista desde Google Sheets sin tocar GitHub.
+  const FUENTE_DATOS = 'miembros.csv';
+
+  // Enlace al formulario de inscripción (por ejemplo, un Google Form).
+  // Mientras esté vacío, el botón "Quiero unirme" abre un correo.
+  const FORMULARIO_UNETE = '';
+
+  /* =================================================================== */
+
+  // Idioma de esta página ('es' o 'en'). En inglés se usan los temas de la columna temas_en.
+  const IDIOMA = 'es';
+  const temasDe = m => (IDIOMA === 'en' && m.temas_en) ? m.temas_en : m.temas;
+
+  const COLORES = ['var(--coral)', 'var(--turquesa)', 'var(--violeta)', 'var(--oro)'];
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  if (FORMULARIO_UNETE) {
+    const b = document.getElementById('boton-unete');
+    b.href = FORMULARIO_UNETE; b.target = '_blank'; b.rel = 'noopener';
+  }
+
+  // Lector de CSV que respeta comillas (por si una afiliación lleva comas)
+  function leerCSV(texto) {
+    const filas = []; let fila = [], campo = '', comillas = false;
+    for (let i = 0; i < texto.length; i++) {
+      const c = texto[i];
+      if (comillas) {
+        if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+        else if (c === '"') comillas = false;
+        else campo += c;
+      } else if (c === '"') comillas = true;
+      else if (c === ',') { fila.push(campo); campo = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && texto[i + 1] === '\n') i++;
+        fila.push(campo); filas.push(fila); fila = []; campo = '';
+      } else campo += c;
+    }
+    if (campo !== '' || fila.length) { fila.push(campo); filas.push(fila); }
+    const cab = filas.shift().map(h => h.trim().toLowerCase());
+    return filas.filter(f => f.some(v => v.trim() !== ''))
+      .map(f => Object.fromEntries(cab.map((h, i) => [h, (f[i] || '').trim()])));
+  }
+
+  const esc = s => s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const sinTildes = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const iniciales = n => n.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase();
+  const dominio = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const lista = s => (s || '').split(';').map(x => x.trim()).filter(Boolean);
+
+  let MIEMBROS = [];
+
+  function tarjeta(m, i) {
+    const color = COLORES[i % COLORES.length];
+    const foto = m.foto
+      ? `<img class="foto" src="${esc(m.foto)}" alt="Foto de ${esc(m.nombre)}" loading="lazy">`
+      : `<div class="foto" aria-hidden="true">${esc(iniciales(m.nombre))}</div>`;
+    const temas = lista(temasDe(m)).map(t => `<span role="button" tabindex="0" data-tema="${esc(t)}">${esc(t)}</span>`).join('');
+    const enlaces = [
+      m.correo ? `<a href="mailto:${esc(m.correo)}">✉ Correo</a>` : '',
+      m.web ? `<a href="${esc(m.web)}" target="_blank" rel="noopener">🌐 ${esc(dominio(m.web)).slice(0, 34)}</a>` : ''
+    ].join('');
+    return `<article class="miembro" style="--c:${color}">
+      <div class="miembro-cabecera">${foto}
+        <div><h3>${esc(m.nombre)}</h3>
+          <div class="afiliacion">${esc(lista(m.afiliacion).join(' · '))}</div>
+          ${m.ciudad ? `<span class="ciudad">${esc(m.ciudad)}</span>` : ''}
+        </div>
+      </div>
+      ${temas ? `<div class="temas">${temas}</div>` : ''}
+      ${enlaces ? `<div class="enlaces">${enlaces}</div>` : ''}
+    </article>`;
+  }
+
+  function mostrar() {
+    const q = sinTildes(document.getElementById('buscar').value.trim());
+    const filtrados = MIEMBROS.filter(m => !q || sinTildes([m.nombre, m.afiliacion, m.ciudad, temasDe(m)].join(' ')).includes(q));
+    document.getElementById('lista').innerHTML = filtrados.length
+      ? filtrados.map(tarjeta).join('')
+      : '<p class="vacio">No encontramos miembros con esa búsqueda.</p>';
+    document.getElementById('contador').textContent =
+      q ? `${filtrados.length} de ${MIEMBROS.length} miembros` : `${MIEMBROS.length} miembros`;
+  }
+
+  // Dibuja una red: un nodo por miembro (mínimo 14 para que se vea como red)
+  function dibujarRed(n) {
+    const svg = document.getElementById('red-svg');
+    const total = Math.max(n, 14);
+    let semilla = 7;
+    const azar = () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280;
+    const nodos = Array.from({ length: total }, (_, i) => {
+      const ang = i * 2.399963, r = 175 * Math.sqrt((i + 0.5) / total);
+      return { x: 240 + r * Math.cos(ang) + (azar() - 0.5) * 30, y: 200 + r * 0.9 * Math.sin(ang) + (azar() - 0.5) * 30 };
+    });
+    let html = '';
+    nodos.forEach((a, i) => {
+      nodos.map((b, j) => ({ j, d: Math.hypot(a.x - b.x, a.y - b.y) }))
+        .filter(o => o.j > i).sort((p, q) => p.d - q.d).slice(0, 2)
+        .forEach(o => { html += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${nodos[o.j].x.toFixed(1)}" y2="${nodos[o.j].y.toFixed(1)}"/>`; });
+    });
+    const cols = ['#e4572e', '#2a9d8f', '#6c5ce7', '#d9a441'];
+    nodos.forEach((p, i) => {
+      const c = cols[i % 4], r = i === 0 ? 9 : 4 + azar() * 3;
+      html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" style="filter:drop-shadow(0 0 6px ${c});animation-delay:${(azar() * 4).toFixed(2)}s"/>`;
+    });
+    svg.innerHTML = html;
+  }
+
+  fetch(FUENTE_DATOS, { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(texto => {
+      MIEMBROS = leerCSV(texto)
+        .filter(m => m.nombre && !/^no$/i.test(m.publicar || 'sí'))
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      const inst = new Set(MIEMBROS.flatMap(m => lista(m.afiliacion)));
+      const ciud = new Set(MIEMBROS.map(m => m.ciudad).filter(Boolean));
+      document.getElementById('n-miembros').textContent = MIEMBROS.length;
+      document.getElementById('n-instituciones').textContent = inst.size;
+      document.getElementById('n-ciudades').textContent = ciud.size;
+      // Si aún no hay ciudades registradas, se oculta esa cifra
+      if (!ciud.size) document.getElementById('n-ciudades').parentElement.style.display = 'none';
+      dibujarRed(MIEMBROS.length);
+      mostrar();
+    })
+    .catch(() => {
+      dibujarRed(0);
+      document.getElementById('lista').innerHTML =
+        '<p class="vacio">No se pudo cargar la lista de miembros. (Si está viendo este archivo desde su computadora, es normal: la lista se carga cuando la página está publicada en GitHub.)</p>';
+    });
+
+  document.getElementById('buscar').addEventListener('input', mostrar);
+  // Clic en un tema = filtrar por ese tema
+  document.getElementById('lista').addEventListener('click', e => {
+    const t = e.target.closest('[data-tema]');
+    if (t) { const b = document.getElementById('buscar'); b.value = t.dataset.tema; mostrar(); b.scrollIntoView({ block: 'center' }); }
+  });
+  document.getElementById('lista').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.tema) { e.preventDefault(); e.target.click(); }
+  });
+</script>
+</body>
+</html>
