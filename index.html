@@ -94,10 +94,30 @@
     .cifras strong { display: block; font-family: "Fraunces", serif; font-size: 2.1rem; color: var(--oro); line-height: 1.1; }
     .cifras span { color: #b8c2d6; font-size: 0.9rem; }
 
+    /* ---------- Sobre la red ---------- */
+    .sobre { background: rgba(255, 255, 255, 0.9); border-bottom: 1px solid var(--borde); }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 46px; }
+    .sobre-grid div { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 28px; border-left: 5px solid var(--c); }
+    .sobre-grid h3 { color: var(--noche); font-size: 1.25rem; margin-bottom: 10px; }
+    .sobre-grid p { color: var(--gris); }
+    .sobre h3.sub { color: var(--noche); font-size: 1.4rem; margin-bottom: 18px; }
+    .objetivos { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .objetivos li { background: #fff; border: 1px solid var(--borde); border-top: 5px solid var(--c); border-radius: var(--radio); padding: 22px 18px; display: flex; flex-direction: column; }
+    .objetivos .num { font-family: "Fraunces", serif; font-style: italic; font-size: 1.9rem; line-height: 1; color: var(--c); margin-bottom: 12px; }
+    .objetivos strong { font-family: "Fraunces", serif; font-size: 1.05rem; color: var(--noche); margin-bottom: 8px; line-height: 1.25; }
+    .objetivos span { color: var(--gris); font-size: 0.9rem; line-height: 1.55; }
+    @media (max-width: 960px) { .objetivos { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .sobre-grid, .objetivos { grid-template-columns: 1fr; } }
+
     /* ---------- Directorio ---------- */
     .buscador { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 30px; }
     .buscador input { flex: 1 1 320px; padding: 14px 20px; border-radius: 999px; border: 1px solid var(--borde); background: #fff; font: inherit; font-size: 0.97rem; }
     .buscador input:focus { border-color: var(--oro); outline: none; }
+    .areas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .areas button { font: inherit; font-size: 0.86rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--borde); background: #fff; color: var(--noche); cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+    .areas button:hover { border-color: var(--oro); }
+    .areas button[aria-pressed="true"] { background: var(--noche); border-color: var(--noche); color: #fff; }
+    .areas button small { opacity: 0.6; margin-left: 4px; }
     .contador { color: var(--gris); font-size: 0.92rem; }
 
     .miembros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -165,6 +185,7 @@
   <nav class="contenedor nav" aria-label="Navegación principal">
     <a href="#inicio" class="logo"><span aria-hidden="true">✦</span> Red CTS Perú</a>
     <ul>
+      <li><a href="#sobre">Sobre la red</a></li>
       <li><a href="#miembros">Miembros</a></li>
       <li><a href="#unete">Únete</a></li>
       <li class="opcional"><a href="https://sidereus-nuncius-pe.github.io">Sidereus Nuncius</a></li>
@@ -179,7 +200,7 @@
       <div>
         <p class="etiqueta">Ciencia · Tecnología · Sociedad</p>
         <h1>Red CTS Perú <em>Quienes estudiamos la ciencia y la tecnología desde la sociedad</em></h1>
-        <p>Una red que articula a investigadores, estudiantes y profesionales que trabajan en estudios sociales de la ciencia y la tecnología en el Perú. Fue lanzada públicamente en el III Encuentro CTS Perú (2026) y es impulsada por Sidereus Nuncius.</p>
+        <p>Un espacio para conectar a quienes investigan, enseñan y trabajan en ciencia, tecnología y sociedad en el Perú.</p>
         <div class="botones">
           <a href="#miembros" class="btn btn-oro">Conoce a los miembros</a>
           <a href="#unete" class="btn btn-borde">Únete a la red</a>
@@ -191,8 +212,27 @@
     <div class="cifras">
       <div><strong id="n-miembros">–</strong><span>miembros</span></div>
       <div><strong id="n-instituciones">–</strong><span>instituciones</span></div>
-      <div><strong id="n-ciudades">–</strong><span>ciudades</span></div>
+      <div><strong id="n-paises">–</strong><span>países</span></div>
     </div>
+  </div>
+</section>
+
+<section id="sobre" class="sobre">
+  <div class="contenedor">
+    <p class="etiqueta">Sobre la red</p>
+    <h2>Del esfuerzo aislado <em>a un campo compartido</em></h2>
+    <div class="sobre-grid">
+      <div style="--c:var(--oro)"><h3>Qué es</h3><p>La Red CTS Perú reúne a investigadores, estudiantes, profesionales de políticas públicas y actores de la sociedad civil que trabajan en estudios de ciencia, tecnología y sociedad en y sobre el Perú. Fue lanzada el 26 de agosto de 2026, en la inauguración del III Encuentro CTS Perú en la PUCP, y es impulsada por Sidereus Nuncius.</p></div>
+      <div style="--c:var(--coral)"><h3>Por qué existe</h3><p>En el Perú hay personas investigando sobre ciencia, tecnología y sociedad, pero lo hacen en esfuerzos aislados, concentrados en Lima y con poco reconocimiento institucional. La Red busca que esas trayectorias dispersas se conviertan en un campo.</p></div>
+    </div>
+    <h3 class="sub">Objetivos</h3>
+    <ol class="objetivos">
+        <li style="--c:var(--coral)"><span class="num">01</span><strong>Institucionalizar los estudios CTS en el Perú</strong><span>Que tengan presencia en las universidades, en la investigación y en la enseñanza.</span></li>
+        <li style="--c:var(--turquesa)"><span class="num">02</span><strong>Incidir en las políticas públicas</strong><span>Mostrar que los estudios CTS tienen implicancias concretas para las políticas sectoriales (salud, educación, agricultura, biodiversidad, comunicación, seguridad, innovación, desarrollo, inclusión e interculturalidad) y para repensar cómo cocreamos y gobernamos la ciencia y la tecnología con la población.</span></li>
+        <li style="--c:var(--violeta)"><span class="num">03</span><strong>Descentralizar el campo</strong><span>Sumar a investigadores de las regiones andinas y amazónicas, no solo de Lima.</span></li>
+        <li style="--c:var(--oro)"><span class="num">04</span><strong>Conectar con redes latinoamericanas e internacionales</strong><span>Tender puentes entre la comunidad CTS peruana y sus pares en la región y el mundo.</span></li>
+        <li style="--c:var(--noche-2)"><span class="num">05</span><strong>Formar a una nueva generación</strong><span>De investigadores e investigadoras interdisciplinarios.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -200,7 +240,8 @@
   <div class="contenedor">
     <p class="etiqueta">Directorio</p>
     <h2>Quiénes <em>formamos la red</em></h2>
-    <p class="intro">Busca por nombre, institución o tema. También puedes hacer clic en un tema para ver a todas las personas que trabajan en él.</p>
+    <p class="intro">Filtra por área, busca por nombre, institución o tema, o haz clic en un tema para ver a todas las personas que trabajan en él.</p>
+    <div class="areas" id="areas" role="group" aria-label="Filtrar por área"></div>
     <div class="buscador">
       <input type="search" id="buscar" placeholder="Buscar: «salud», «PUCP», «historia de la ciencia»…" aria-label="Buscar miembros">
       <span class="contador" id="contador"></span>
@@ -257,6 +298,27 @@
   const IDIOMA = 'es';
   const temasDe = m => (IDIOMA === 'en' && m.temas_en) ? m.temas_en : m.temas;
 
+  // Áreas: lista fija para filtrar. En miembros.csv, la columna "areas" usa los nombres en español.
+  const AREAS = [
+    ['Comunicación y participación pública de la ciencia', 'Science communication and public engagement'],
+    ['Historia de la ciencia', 'History of science'],
+    ['Ambiente, biodiversidad y territorio', 'Environment, biodiversity and territory'],
+    ['Tecnologías digitales y datos', 'Digital technologies and data'],
+    ['Infraestructuras y ciudades', 'Infrastructures and cities'],
+    ['Educación y comunidades académicas', 'Education and academic communities'],
+    ['Gobernanza y políticas de CTI', 'Science, technology and innovation governance and policy'],
+    ['Innovación, diseño y emprendimiento', 'Innovation, design and entrepreneurship'],
+    ['Salud', 'Health'],
+    ['Saberes locales e indígenas', 'Local and Indigenous knowledge']
+  ];
+  const nombreArea = a => { const f = AREAS.find(x => x[0] === a); return f ? f[IDIOMA === 'en' ? 1 : 0] : a; };
+  let areaActiva = '';
+
+  // Países: en miembros.csv se escriben en español; aquí su traducción al inglés
+  const PAISES_EN = { 'Perú': 'Peru', 'Estados Unidos': 'United States', 'Canadá': 'Canada', 'Japón': 'Japan', 'Reino Unido': 'United Kingdom', 'Chile': 'Chile', 'México': 'Mexico', 'Brasil': 'Brazil', 'Argentina': 'Argentina', 'Colombia': 'Colombia', 'Ecuador': 'Ecuador', 'España': 'Spain', 'Francia': 'France', 'Alemania': 'Germany', 'Países Bajos': 'Netherlands' };
+  const paisDe = m => (IDIOMA === 'en' && PAISES_EN[m.pais]) ? PAISES_EN[m.pais] : (m.pais || '');
+  const lugarDe = m => [m.ciudad, paisDe(m)].filter(Boolean).join(', ');
+
   const COLORES = ['var(--coral)', 'var(--turquesa)', 'var(--violeta)', 'var(--oro)'];
   document.getElementById('anio').textContent = new Date().getFullYear();
   if (FORMULARIO_UNETE) {
@@ -309,7 +371,7 @@
       <div class="miembro-cabecera">${foto}
         <div><h3>${esc(m.nombre)}</h3>
           <div class="afiliacion">${esc(lista(m.afiliacion).join(' · '))}</div>
-          ${m.ciudad ? `<span class="ciudad">${esc(m.ciudad)}</span>` : ''}
+          ${lugarDe(m) ? `<span class="ciudad">${esc(lugarDe(m))}</span>` : ''}
         </div>
       </div>
       ${temas ? `<div class="temas">${temas}</div>` : ''}
@@ -317,14 +379,24 @@
     </article>`;
   }
 
+  function botonesAreas() {
+    const cuenta = a => MIEMBROS.filter(m => lista(m.areas).includes(a)).length;
+    const botones = [['', 'Todas', MIEMBROS.length]].concat(
+      AREAS.map(x => [x[0], nombreArea(x[0]), cuenta(x[0])]).filter(x => x[2] > 0));
+    document.getElementById('areas').innerHTML = botones.map(([v, t, n]) =>
+      `<button type="button" data-area="${esc(v)}" aria-pressed="${v === areaActiva}">${esc(t)}<small>${n}</small></button>`).join('');
+  }
+
   function mostrar() {
     const q = sinTildes(document.getElementById('buscar').value.trim());
-    const filtrados = MIEMBROS.filter(m => !q || sinTildes([m.nombre, m.afiliacion, m.ciudad, temasDe(m)].join(' ')).includes(q));
+    const filtrados = MIEMBROS.filter(m =>
+      (!areaActiva || lista(m.areas).includes(areaActiva)) &&
+      (!q || sinTildes([m.nombre, m.afiliacion, m.ciudad, m.pais, paisDe(m), temasDe(m), lista(m.areas).map(nombreArea).join(' ')].join(' ')).includes(q)));
     document.getElementById('lista').innerHTML = filtrados.length
       ? filtrados.map(tarjeta).join('')
       : '<p class="vacio">No encontramos miembros con esa búsqueda.</p>';
     document.getElementById('contador').textContent =
-      q ? `${filtrados.length} de ${MIEMBROS.length} miembros` : `${MIEMBROS.length} miembros`;
+      (q || areaActiva) ? `${filtrados.length} de ${MIEMBROS.length} miembros` : `${MIEMBROS.length} miembros`;
   }
 
   // Dibuja una red: un nodo por miembro (mínimo 14 para que se vea como red)
@@ -358,13 +430,14 @@
         .filter(m => m.nombre && !/^no$/i.test(m.publicar || 'sí'))
         .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
       const inst = new Set(MIEMBROS.flatMap(m => lista(m.afiliacion)));
-      const ciud = new Set(MIEMBROS.map(m => m.ciudad).filter(Boolean));
+      const paises = new Set(MIEMBROS.map(m => m.pais).filter(Boolean));
       document.getElementById('n-miembros').textContent = MIEMBROS.length;
       document.getElementById('n-instituciones').textContent = inst.size;
-      document.getElementById('n-ciudades').textContent = ciud.size;
-      // Si aún no hay ciudades registradas, se oculta esa cifra
-      if (!ciud.size) document.getElementById('n-ciudades').parentElement.style.display = 'none';
+      document.getElementById('n-paises').textContent = paises.size;
+      // Si aún no hay países registrados, se oculta esa cifra
+      if (!paises.size) document.getElementById('n-paises').parentElement.style.display = 'none';
       dibujarRed(MIEMBROS.length);
+      botonesAreas();
       mostrar();
     })
     .catch(() => {
@@ -374,6 +447,13 @@
     });
 
   document.getElementById('buscar').addEventListener('input', mostrar);
+  // Clic en un área = filtrar por esa área (otro clic en la misma la quita)
+  document.getElementById('areas').addEventListener('click', e => {
+    const b = e.target.closest('button[data-area]');
+    if (!b) return;
+    areaActiva = (b.dataset.area === areaActiva) ? '' : b.dataset.area;
+    botonesAreas(); mostrar();
+  });
 
   // Ampliar foto al hacer clic
   const visor = document.getElementById('visor');
