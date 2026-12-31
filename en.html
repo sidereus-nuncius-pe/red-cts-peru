@@ -428,7 +428,7 @@
     .then(texto => {
       MIEMBROS = leerCSV(texto)
         .filter(m => m.nombre && !/^no$/i.test(m.publicar || 'sí'))
-        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+        .sort((a, b) => (a.apellidos || a.nombre).localeCompare(b.apellidos || b.nombre, 'es', { sensitivity: 'base' })); // orden por apellido paterno
       const inst = new Set(MIEMBROS.flatMap(m => lista(m.afiliacion)));
       const paises = new Set(MIEMBROS.map(m => m.pais).filter(Boolean));
       document.getElementById('n-miembros').textContent = MIEMBROS.length;
